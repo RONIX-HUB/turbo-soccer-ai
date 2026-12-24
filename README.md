@@ -29,6 +29,10 @@ Turbo Soccer's Free Play runs a small copy of Rocket League's physics on your ow
 
 These are short runs of 75 to 180 seconds each, on an empty field. Any bot that scores from kickoff looks about the same there, so this does not rank them. In real time flyguy only gets about 4 decisions a second instead of the 15 it was trained for, and that is why it drops so much.
 
+## Used elsewhere
+
+On 21 December 2026 we found another Turbo Soccer script using our exported nexto and flyguy weight files, byte for byte. Reuse is welcome under the [license](LICENSE), with credit.
+
 ## Run it
 
 You need a Roblox script executor. Open [Turbo Soccer](https://www.roblox.com/games/101880234193261), start Free Play and run:
