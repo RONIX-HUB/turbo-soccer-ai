@@ -1,0 +1,22 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest black
+      - name: Install Luau
+        run: |
+          curl -sSLf -o luau.zip https://github.com/luau-lang/luau/releases/latest/download/luau-ubuntu.zip
+          unzip -q luau.zip -d "$HOME/luau"
+          echo "LUAU=$HOME/luau/luau" >> "$GITHUB_ENV"
+      - run: python -m black -l 120 --check export build.py tests
+      - run: python -m pytest tests -v
